@@ -5,6 +5,8 @@
 [![Python Version](https://img.shields.io/badge/Python-3.8.5-green.svg)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10.1-orange.svg)](https://www.tensorflow.org/)
 
+Code for the paper K. Shafafi, M. Ricardo, and R. Campos, "A Framework to Develop and Validate RL-Based Obstacle-Aware UAV Positioning Algorithms," *IEEE PIMRC 2025*, doi: [10.1109/PIMRC62392.2025.11275099](https://doi.org/10.1109/PIMRC62392.2025.11275099). It is also the framework of Chapter 3 of the Ph.D. thesis of K. Shafafi (University of Porto). Release `v1.0` is the version cited in the thesis.
+
 ## Overview
 
 RLpos-3 is a comprehensive framework that integrates NS-3 network simulation with deep reinforcement learning to optimize UAV (Unmanned Aerial Vehicle) positioning in wireless networks. The framework uses Deep Q-Network (DQN) agents to learn optimal UAV positions that maximize network coverage and throughput while maintaining line-of-sight (LoS) constraints with user equipment (UE) nodes.
@@ -257,17 +259,16 @@ Please read [docs/contributing.md](docs/contributing.md) for detailed guidelines
 
 ## Citation
 
-If you use this framework in your research, please cite:
+If you use this framework in your research, please cite (preprint: [arXiv:2502.08787](https://arxiv.org/abs/2502.08787)):
 
 ```bibtex
-@misc{shafafi2025frameworkdevelopvalidaterlbased,
-      title={A Framework to Develop and Validate RL-Based Obstacle-Aware UAV Positioning Algorithms}, 
-      author={Kamran Shafafi and Manuel Ricardo and Rui Campos},
-      year={2025},
-      eprint={2502.08787},
-      archivePrefix={arXiv},
-      primaryClass={cs.NI},
-      url={https://arxiv.org/abs/2502.08787}, 
+@inproceedings{shafafi2025rlpos3,
+  author    = {Shafafi, Kamran and Ricardo, Manuel and Campos, Rui},
+  booktitle = {2025 IEEE 36th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)},
+  title     = {A Framework to Develop and Validate RL-Based Obstacle-Aware UAV Positioning Algorithms},
+  year      = {2025},
+  pages     = {1-6},
+  doi       = {10.1109/PIMRC62392.2025.11275099}
 }
 ```
 
