@@ -1,14 +1,14 @@
 # RLpos-3 — training an agent to place assets by letting it try
 
 A framework for developing and validating reinforcement-learning agents against a live network
-simulation. A deep Q-network learns where to position an aerial asset to maximise delivered
-throughput, by interacting with the simulator rather than by optimising a model of it.
+simulation. A deep Q-network learns where to position an aerial asset to maximize delivered
+throughput, by interacting with the simulator rather than by optimizing a model of it.
 
 ## The problem
 
 Model-based placement methods assume you can write down how coverage behaves. In real environments
 with buildings, reflections and moving users, that model is either wrong or too expensive to solve
-in time. Reinforcement learning can learn the behaviour directly — but only if the agent trains
+in time. Reinforcement learning can learn the behavior directly — but only if the agent trains
 against something realistic enough that the policy survives outside the training loop.
 
 The gap this closes is the plumbing: connecting a network simulator that runs in C++ to an agent
@@ -40,7 +40,7 @@ possible.
 
 The framework also serves as a baseline harness — the DQN agent here was reused as a learned
 comparison point in [TAPRA](https://github.com/kamranshafafi/TAPRA), where it is measured against
-optimisation-based methods on the same objective.
+optimization-based methods on the same objective.
 
 ## Repository structure
 
