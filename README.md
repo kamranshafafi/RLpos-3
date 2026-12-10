@@ -23,8 +23,10 @@ Three components, connected through a standard interface:
   traffic. It reports observations and measured throughput.
 - **Gym interface** — bridges the simulator to Python, translating agent actions into asset
   movements and simulator state into observations.
-- **DQN agent** (TensorFlow Agents) — learns a positioning policy from the reward signal, with
-  configurable 3D movement constraints.
+- **DQN agent** (TensorFlow Agents) — a Q-network with configurable fully-connected layers, trained
+  with Adam on an element-wise squared TD-error loss. Exploration is epsilon-greedy with polynomial
+  decay; transitions are stored in a uniform experience replay buffer. Movement in three dimensions
+  is constrained by the scenario configuration.
 
 Every observation, action, reward and throughput reading is logged, so a run can be inspected after
 the fact rather than judged from a final score.
@@ -44,12 +46,22 @@ optimisation-based methods on the same objective.
 
 | Folder / file | What it is |
 |---|---|
-| `start_script.py` | Entry point — training and evaluation modes |
-| `config/input.json` | Scenario and agent configuration |
-| `ns3/` | Simulation program, propagation and building models |
+| `start_script.py` | Entry point — builds the run directory, launches training or evaluation |
+| `config/input.json` | Scenario geometry, traffic, movement limits and agent hyperparameters |
+| `rl/agent.py` | DQN agent, replay buffer, training and evaluation loops |
+| `rl/gym.cc`, `rl/gym.h` | Gym environment on the simulator side — observations, actions, reward |
+| `rl/utilgym.cc`, `rl/utilgym.h` | Helpers shared between the environment and the simulation |
+| `sim.cc` | The ns-3 simulation program: nodes, mobility, propagation, traffic |
+| `lib/simconf.*` | Reads `input.json` and configures the scenario |
+| `lib/traffic.*` | Traffic generators (TCP and UDP flows) |
+| `lib/simlogs.*` | Per-step logging of observations, actions, rewards and throughput |
+| `lib/myutils.*`, `lib/json.hpp` | Geometry helpers and JSON parsing |
+| `lib/setuplogfile.sh` | Prepares the log directory for a run |
+| `script.sh`, `logPath.py` | Build and run helpers, log path resolution |
+| `CDF.py`, `CCDF.py` | Throughput distribution plots from the logged runs |
+| `spheres.py` | 3D plot of the movement region and visited positions |
 | `install/` | Dependency list and setup script |
-| `docs/` | Detailed installation and configuration notes |
-| `plots/` | CDF and CCDF generation from logged runs |
+| `docs/installation.md` | Step-by-step environment setup |
 
 ## Running it
 
